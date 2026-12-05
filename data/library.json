@@ -30,6 +30,13 @@
           "audio": "media/audio/green-room-1.wav",
           "lrc": "media/lyrics/green-room-1.lrc",
           "duration": 24
+        },
+        {
+          "title": "Can I Kick It?",
+          "artist": "A Tribe Called Quest",
+          "audio": "media/audio/can-i-kick-it.mp3",
+          "lrc": "media/lyrics/can-i-kick-it.lrc",
+          "duration": 235
         }
       ]
     }
