@@ -1,0 +1,131 @@
+{
+  "user": "You",
+  "playlists": [
+    {
+      "id": "liked",
+      "title": "Liked Songs",
+      "type": "Playlist",
+      "artist": "You",
+      "color": "#5038a0",
+      "cover": "media/covers/liked.svg",
+      "about": "Songs you've liked.",
+      "tracks": [
+        {
+          "title": "City Lights",
+          "artist": "Neon Avenue",
+          "audio": "media/audio/night-drive-1.wav",
+          "lrc": "media/lyrics/night-drive-1.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Salt & Sun",
+          "artist": "Harbor Kids",
+          "audio": "media/audio/ocean-tapes-2.wav",
+          "lrc": "media/lyrics/ocean-tapes-2.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Porch Light",
+          "artist": "The Quiet Hours",
+          "audio": "media/audio/green-room-1.wav",
+          "lrc": "media/lyrics/green-room-1.lrc",
+          "duration": 24
+        }
+      ]
+    }
+  ],
+  "albums": [
+    {
+      "id": "night-drive",
+      "title": "Night Drive",
+      "artist": "Neon Avenue",
+      "year": 2024,
+      "color": "#8b1e2d",
+      "about": "Neon Avenue is a synth-pop duo making late-night driving music with warm analog synths.",
+      "tracks": [
+        {
+          "title": "City Lights",
+          "artist": "Neon Avenue",
+          "audio": "media/audio/night-drive-1.wav",
+          "lrc": "media/lyrics/night-drive-1.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Midnight Run",
+          "artist": "Neon Avenue",
+          "audio": "media/audio/night-drive-2.wav",
+          "lrc": "media/lyrics/night-drive-2.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Afterglow",
+          "artist": "Neon Avenue",
+          "audio": "media/audio/night-drive-3.wav",
+          "lrc": "media/lyrics/night-drive-3.lrc",
+          "duration": 24
+        }
+      ],
+      "cover": "media/covers/night-drive.svg",
+      "type": "Album"
+    },
+    {
+      "id": "ocean-tapes",
+      "title": "Ocean Tapes",
+      "artist": "Harbor Kids",
+      "year": 2023,
+      "color": "#1e5a8b",
+      "about": "Harbor Kids record lo-fi indie songs on cassette in a beach town garage.",
+      "tracks": [
+        {
+          "title": "Low Tide",
+          "artist": "Harbor Kids",
+          "audio": "media/audio/ocean-tapes-1.wav",
+          "lrc": "media/lyrics/ocean-tapes-1.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Salt & Sun",
+          "artist": "Harbor Kids",
+          "audio": "media/audio/ocean-tapes-2.wav",
+          "lrc": "media/lyrics/ocean-tapes-2.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Shoreline",
+          "artist": "Harbor Kids",
+          "audio": "media/audio/ocean-tapes-3.wav",
+          "lrc": "media/lyrics/ocean-tapes-3.lrc",
+          "duration": 24
+        }
+      ],
+      "cover": "media/covers/ocean-tapes.svg",
+      "type": "Album"
+    },
+    {
+      "id": "green-room",
+      "title": "Green Room",
+      "artist": "The Quiet Hours",
+      "year": 2022,
+      "color": "#2e7d4f",
+      "about": "The Quiet Hours write slow acoustic songs about small towns and long winters.",
+      "tracks": [
+        {
+          "title": "Porch Light",
+          "artist": "The Quiet Hours",
+          "audio": "media/audio/green-room-1.wav",
+          "lrc": "media/lyrics/green-room-1.lrc",
+          "duration": 24
+        },
+        {
+          "title": "Slow Morning",
+          "artist": "The Quiet Hours",
+          "audio": "media/audio/green-room-2.wav",
+          "lrc": "media/lyrics/green-room-2.lrc",
+          "duration": 24
+        }
+      ],
+      "cover": "media/covers/green-room.svg",
+      "type": "Album"
+    }
+  ]
+}
