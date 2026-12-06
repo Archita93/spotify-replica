@@ -12,7 +12,7 @@
       "tracks": [
         { "title": "Mockingbird", "artist": "Eminem", "audio": "media/audio/eminem-mockingbird.mp3", "lrc": "media/lyrics/eminem-mockingbird.lrc", "duration": 251 },
         { "title": "N.Y. State of Mind", "artist": "Nas", "audio": "media/audio/ny-state-of-mind.mp3", "lrc": "media/lyrics/ny-state-of-mind.lrc", "duration": 294 },
-        { "title": "93 'Til Infinity", "artist": "Souls of Mischief", "audio": "media/audio/93-till-infinity.mp3", "lrc": "media/lyrics/93-till-infinity.lrc", "duration": 263 },
+        { "title": "93 'Til Infinity", "artist": "Souls of Mischief", "audio": "media/audio/93-till-infinity.mp3", "lrc": "media/lyrics/93-till-infinity.lrc", "duration": 279 },
         { "title": "Killing Me Softly With His Song", "artist": "Fugees", "audio": "media/audio/killing-me-softly.mp3", "lrc": "media/lyrics/killing-me-softly.lrc", "duration": 254 }
       ]
     },
@@ -26,7 +26,7 @@
       "about": "The essential ABBA tracks.",
       "tracks": [
         { "title": "Gimme! Gimme! Gimme!", "artist": "ABBA", "audio": "media/audio/gimme-gimme.mp3", "lrc": "media/lyrics/gimme-gimme.lrc", "duration": 196 },
-        { "title": "I Have a Dream", "artist": "ABBA", "audio": "media/audio/i-have-a-dream.mp3", "lrc": "media/lyrics/i-have-a-dream.lrc", "duration": 280 },
+        { "title": "I Have a Dream", "artist": "ABBA", "audio": "media/audio/i-have-a-dream.mp3", "lrc": "media/lyrics/i-have-a-dream.lrc", "duration": 263 },
         { "title": "Dancing Queen", "artist": "ABBA", "audio": "media/audio/dancing-queen.mp3", "lrc": "media/lyrics/dancing-queen.lrc", "duration": 233 }
       ]
     },
