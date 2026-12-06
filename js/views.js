@@ -48,7 +48,7 @@ const Views = {
       </div>
       <div class="album-body">
         <div class="album-actions">
-          <button class="big-play" id="albumPlay">&#9654;</button>
+          <button class="big-play" id="albumPlay">${Player.collection === c && !Player.audio.paused ? '&#10074;&#10074;' : '&#9654;'}</button>
         </div>
         <table class="track-table">
           <thead><tr><th>#</th><th>Title</th><th class="dur">&#9719;</th></tr></thead>
