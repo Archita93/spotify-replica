@@ -55,11 +55,7 @@ const Views = {
           <tbody>
             ${c.tracks.map((t, i) => `
               <tr class="track ${cur && cur.audio === t.audio ? 'active' : ''}" data-index="${i}">
-                // <td>${i + 1}</td>
-
-                // give the number cell a slot for an icon
-                // has number and the empty spot that CSS fills with ▶, ⏸ or the equalizer
-                <td class="num"><span class="n">${i + 1}</span><span class="ic"></span></td>
+                <td class="num"><span class="n">${i + 1}</span><span class="ic"><i></i><i></i><i></i></span></td>
                 <td><div class="track-name">${t.title}</div><div class="track-artist">${t.artist}</div></td>
                 <td class="dur">${fmtTime(t.duration)}</td>
               </tr>`).join('')}
@@ -71,9 +67,9 @@ const Views = {
   lyrics() {
     const t = Player.current;
     if (!t) return `<div class="lyrics-page"><p class="no-lyrics">Play a song to see its lyrics.</p></div>`;
+    // set the color in the page itself, so every redraw or reload keeps it
     return `
-      <div class="lyrics-page">
-        <h4>${t.title} — ${t.artist}</h4>
+      <div class="lyrics-page" style="background:${(Player.collection && Player.collection.color) || 'var(--accent)'}">
         <div class="lyrics-lines" id="lyricsLines">${Views.lyricLines(Player.lyrics)}</div>
       </div>`;
   },

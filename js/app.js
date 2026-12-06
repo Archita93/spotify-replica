@@ -78,6 +78,14 @@ const App = {
       Player.seek(e.target.value / 100 * d);
     };
     $('volumeBar').oninput = e => Player.setVolume(+e.target.value);
+    // toggle mute and swaps icon to mute and back
+    // muting allows it to restore previous volume 
+    $('muteBtn').onclick = () => {
+      const a = Player.audio;
+      a.muted = !a.muted;
+      $('muteBtn').innerHTML = a.muted ? '&#128263;' : '&#128264;';
+    };
+
   },
 
   onPlayer(type) {
@@ -115,6 +123,17 @@ const App = {
     }
     if (type === 'state') {
       $('playBtn').innerHTML = Player.audio.paused ? '&#9654;' : '&#10074;&#10074;';
+
+      // Puts a label is-playing on the whole page while music plays, and removes it when paused
+      document.body.classList.toggle('is-playing', !Player.audio.paused);
+
+      // Finds the big green play button on the playlist page
+      const ap = document.getElementById('albumPlay');
+
+      // if button on the current page, sets its symbol: ▶ (&#9654;) when paused, ❚❚ (&#10074;&#10074;) when playing
+      // ? : means if paused, use the first one, else the second
+      if (ap) ap.innerHTML = Player.audio.paused ? '&#9654;' : '&#10074;&#10074;';
+
     }
     if (type === 'modes') {
       $('shuffleBtn').classList.toggle('on', Player.shuffle);
@@ -144,7 +163,13 @@ const App = {
     });
     const card = document.getElementById('lyricsCardBody');
     const cardLine = card.querySelector(`.lyric-line[data-i="${idx}"]`);
-    if (cardLine) card.scrollTop = cardLine.offsetTop - card.offsetTop - 60;
+    // card is lyrics bpx on the right, cardline is the current lyric line inside it, scrolltop is how far the box is scrolled down
+    // offsetTop - distance from the top of positioning parent
+    // card has relative position so the parent is the card itself
+    // so, cardLine.offsetTop is exactly the distance from the top of the card
+    // if (cardLine) card.scrollTop = cardLine.offsetTop - card.offsetTop - 60;
+
+    if (cardLine) card.scrollTo({ top: cardLine.offsetTop - 60, behavior: 'smooth' });
     const pageLine = document.querySelector(`#lyricsLines .lyric-line[data-i="${idx}"]`);
     if (pageLine) pageLine.scrollIntoView({ behavior: 'smooth', block: 'center' });
   },
