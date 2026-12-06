@@ -179,3 +179,28 @@ body.is-playing tr.active:hover td.num .ic i { display: none; }
 
 /* Playing row and hovered: the icon is ❚❚ (\275A\275A), the pause symbol, in white. */
 body.is-playing tr.active:hover td.num .ic::before { content: '\275A\275A'; color: #fff; }
+
+/* Until a track is loaded, hide the Now Playing panel and let the main view take its space (like Spotify) */
+body:not(.has-track) .nowplaying { display: none; }
+body:not(.has-track) .shell { grid-template-columns: 280px 1fr; }
+
+/* No song loaded: the seek bar can't be hovered or dragged */
+body:not(.has-track) #seekBar { pointer-events: none; }
+body:not(.has-track) .seek-tip { display: none !important; }
+
+/* No song loaded: player controls are shown but dimmed and disabled, like Spotify */
+body:not(.has-track) .player-center { opacity: .4; pointer-events: none; }
+
+/* Small time bubble above the seek bar on hover */
+.seek-row { position: relative; }
+.seek-row:hover .seek-tip { display: block; }
+
+
+/* Spotify-style seek bar: thin track, filled played part, handle only on hover */
+#seekBar { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; cursor: pointer; --fill: #fff;
+  background: linear-gradient(to right, var(--fill) var(--p, 0%), #ffffffcc var(--p, 0%), #ffffffcc var(--h, 0%), #4d4d4d var(--h, 0%)); }
+.seek-row:hover #seekBar { --fill: var(--green); }
+#seekBar::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; opacity: 0; }
+.seek-row:hover #seekBar::-webkit-slider-thumb { opacity: 1; }
+.seek-tip { position: absolute; bottom: 12px; transform: translateX(-50%); background: #3e3e3e; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; box-shadow: 0 2px 6px #0008; pointer-events: none; display: none; }
+

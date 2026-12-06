@@ -11,14 +11,31 @@ const App = {
     const data = await res.json();
     const collections = [...(data.playlists || []), ...(data.albums || [])];
     this.lib = { collections, byId: Object.fromEntries(collections.map(c => [c.id, c])) };
-
     this.renderLibrary();
+
+    // Click a chip to filter the library, click it again to clear
+    document.querySelectorAll('.sidebar .chip').forEach(ch => ch.onclick = () => {
+      this.libFilter = this.libFilter === ch.dataset.filter ? null : ch.dataset.filter;
+      document.querySelectorAll('.sidebar .chip').forEach(x => x.classList.toggle('active', x.dataset.filter === this.libFilter));
+      this.renderLibrary();
+    });
+
     this.bindPlayerBar();
     Player.on(type => this.onPlayer(type));
     window.addEventListener('hashchange', () => this.router());
     document.getElementById('backBtn').onclick = () => history.back();
     document.getElementById('fwdBtn').onclick = () => history.forward();
     this.router();
+
+    // restore the last song, paused, at the same position
+    const s = JSON.parse(localStorage.getItem('tunebox.last') || 'null');
+    const c = s && this.lib.byId[s.c];
+    if (c) {
+      Player.collection = c;
+      Player.queue = c.tracks.slice();
+      Player.audio.addEventListener('loadedmetadata', () => Player.audio.currentTime = s.t, { once: true });
+      Player.load(s.i, false);
+    }
   },
 
   router() {
@@ -47,6 +64,10 @@ const App = {
       this.updateLyrics();
     } else {
       main.innerHTML = Views.home(this.lib);
+      // Home chips: switch the highlight (no podcasts, so nothing to filter)
+      main.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
+      main.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === ch));
+      });
     }
     main.querySelectorAll('[data-open]').forEach(el => {
       el.onclick = () => location.hash = '#/album/' + el.dataset.open;
@@ -56,7 +77,9 @@ const App = {
 
   renderLibrary() {
     const ul = document.getElementById('libraryList');
-    ul.innerHTML = this.lib.collections.map(c => `
+    // decides which items go in the sidebar before they are drawn
+    // so show every item if no chip is picked, otherwise only the ones whose type matches the chip
+    ul.innerHTML = this.lib.collections.filter(c => !this.libFilter || c.type === this.libFilter).map(c => `
       <li data-open="${c.id}" class="${Player.collection === c ? 'playing' : ''}">
         <img src="${c.cover}" alt="">
         <div><div class="lib-title">${c.title}</div><div class="lib-sub">${c.type} • ${c.artist}</div></div>
@@ -86,6 +109,18 @@ const App = {
       $('muteBtn').innerHTML = a.muted ? '&#128263;' : '&#128264;';
     };
 
+    // On hover, work out what time the mouse is over and show it in a bubble
+    $('seekBar').onmousemove = e => {
+      const bar = e.target.getBoundingClientRect();
+      const thumb = 12; // width of the slider handle in px
+      const pct = Math.min(Math.max((e.clientX - bar.left - thumb / 2) / (bar.width - thumb), 0), 1);
+      
+      $('seekTip').textContent = fmtTime(Math.round(pct * (Player.audio.duration || 0)));
+      $('seekTip').style.left = (e.clientX - bar.left + e.target.offsetLeft) + 'px';
+      e.target.style.setProperty('--h', pct * 100 + '%'); // grey preview up to the mouse
+    };
+
+    $('seekBar').onmouseleave = e => e.target.style.setProperty('--h', '0%');
   },
 
   onPlayer(type) {
@@ -102,6 +137,10 @@ const App = {
       $('npArtist').textContent = t.artist;
       $('aboutText').textContent = c.about || '';
       document.querySelector('.lyrics-card').style.background = c.color || '';
+      
+      // a song is loaded, so show the Now Playing panel content
+      document.body.classList.add('has-track');
+
       document.querySelector('.lyrics-page') && (document.querySelector('.lyrics-page').style.background = c.color);
       document.title = t.title + ' • ' + t.artist;
       this.renderLibrary();
@@ -117,15 +156,40 @@ const App = {
     if (type === 'time') {
       const a = Player.audio;
       $('curTime').textContent = fmtTime(a.currentTime);
-      $('durTime').textContent = fmtTime(a.duration);
+      // round like library.json so list and bar agree
+      $('durTime').textContent = fmtTime(Math.round(a.duration));
       $('seekBar').value = a.duration ? (a.currentTime / a.duration) * 100 : 0;
+      $('seekBar').style.setProperty('--p', $('seekBar').value + '%'); // how much of the bar is filled
+
+      // Use the real file length instead of the hand-typed duration in library.json
+      if (Player.current && a.duration && Math.round(a.duration) !== Player.current.duration) {
+        Player.current.duration = Math.round(a.duration);
+        if (this.route === 'album') this.renderMain();
+      }
+
+      // remember playlist, song and position so a refresh can restore them
+      if (Player.collection) 
+        localStorage.setItem('tunebox.last', JSON.stringify({ c: Player.collection.id, i: Player.index, t: Player.audio.currentTime }));
       this.updateLyrics();
     }
+
     if (type === 'state') {
       $('playBtn').innerHTML = Player.audio.paused ? '&#9654;' : '&#10074;&#10074;';
 
       // Puts a label is-playing on the whole page while music plays, and removes it when paused
       document.body.classList.toggle('is-playing', !Player.audio.paused);
+
+      // while playing, check lyrics every screen refresh so 60 times per second
+      // instead of relying only on time update (which is 4 times per second)
+      if (!Player.audio.paused && !this.ticking) {
+        this.ticking = true;
+        const tick = () => {
+          if (Player.audio.paused) { this.ticking = false; return; }
+          this.updateLyrics();
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
 
       // Finds the big green play button on the playlist page
       const ap = document.getElementById('albumPlay');

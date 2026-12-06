@@ -27,8 +27,11 @@
         <button class="icon-btn" title="Create">+</button>
       </div>
       <div class="chips">
-        <span class="chip active">Playlists</span>
-        <span class="chip">Albums</span>
+        <!-- tag each chip with its type -->
+        <span class="chip" data-filter="Playlist">Playlists</span>
+        <span class="chip" data-filter="Album">Albums</span>
+        <!-- <span class="chip" >Playlists</span>
+        <span class="chip">Albums</span> -->
       </div>
       <ul id="libraryList" class="library-list"></ul>
     </aside>
@@ -42,16 +45,25 @@
       <img id="npCover" class="np-cover" src="" alt="">
       <div class="np-meta">
         <div>
-          <div id="npTitle" class="np-title">—</div>
+          <div id="npTitle" class="np-title"></div>
           <div id="npArtist" class="np-artist"></div>
         </div>
       </div>
       <div class="lyrics-card" id="lyricsCard">
         <div class="lyrics-card-head">
+          <span id="lyricsTitle">Lyrics preview</span>
+          <div class="lyrics-icons">
+            <button id="lyricsCinema" class="lc-icon" title="Cinema mode">&#x26F6;</button>
+            <a href="#/lyrics" class="lc-icon" title="Expand lyrics">&#x2197;</a>
+          </div>
+        </div>
+
+        <!-- <div class="lyrics-card-head">
           <span>Lyrics</span>
           <a href="#/lyrics" class="small-link">Show lyrics</a>
-        </div>
+        </div> -->
         <div id="lyricsCardBody" class="lyrics-card-body"></div>
+        <button id="lyricsMore" class="lyrics-more">Show more</button>
       </div>
       <div class="about-card">
         <div class="about-title">About the artist</div>
@@ -80,6 +92,7 @@
       <div class="seek-row">
         <span id="curTime" class="time">0:00</span>
         <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1">
+        <span id="seekTip" class="seek-tip"></span>
         <span id="durTime" class="time">0:00</span>
       </div>
     </div>

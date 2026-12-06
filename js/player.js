@@ -12,6 +12,14 @@ const Player = {
   init() {
     this.audio = document.getElementById('audio');
     this.audio.volume = 0.8;
+
+    // browswer indicates that the song's time changed
+    // but chrome only says it about every 250ms
+    // so instead of lighting up at 1:00.00
+    // it lights up at 1:00.24
+    // so app only glances at the clock 4 times a second
+    // make the app glance at the clock 60 times a second while a song plays
+    // so line lights up on time
     this.audio.addEventListener('timeupdate', () => this.emit('time'));
     this.audio.addEventListener('loadedmetadata', () => this.emit('time'));
     this.audio.addEventListener('play', () => this.emit('state'));
@@ -52,7 +60,11 @@ const Player = {
     if (!this.queue.length) return;
     let i;
     if (this.shuffle) {
-      i = Math.floor(Math.random() * this.queue.length);
+      // i = Math.floor(Math.random() * this.queue.length);
+      // pick a random song that is not the current one unless playlist only has 1 song
+      do { i = Math.floor(Math.random() * this.queue.length); }
+      while (this.queue.length > 1 && i === this.index);
+
     } else {
       i = this.index + 1;
       if (i >= this.queue.length) {
