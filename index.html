@@ -53,8 +53,8 @@
         <div class="lyrics-card-head">
           <span id="lyricsTitle">Lyrics preview</span>
           <div class="lyrics-icons">
-            <button id="lyricsCinema" class="lc-icon" title="Cinema mode">&#x26F6;</button>
-            <a href="#/lyrics" class="lc-icon" title="Expand lyrics">&#x2197;</a>
+            <button id="lyricsFull" class="lc-icon" data-tip="Enter full screen">&#x26F6;</button>
+            <button id="lyricsCinema" class="lc-icon" data-tip="Cinema mode">&#x2197;</button>
           </div>
         </div>
 
@@ -83,12 +83,12 @@
     </div>
     <div class="player-center">
       <div class="controls">
-        <button id="shuffleBtn" class="ctl" title="Shuffle">&#8644;</button>
-        <button id="prevBtn" class="ctl" title="Previous">&#9198;</button>
-        <button id="playBtn" class="play-btn" title="Play">&#9654;</button>
-        <button id="nextBtn" class="ctl" title="Next">&#9197;</button>
-        <button id="repeatBtn" class="ctl" title="Repeat">&#8635;</button>
-      </div>
+        <button id="shuffleBtn" class="ctl" data-tip="Enable shuffle">&#8644;</button>
+        <button id="prevBtn" class="ctl" data-tip="Previous">&#9198;</button>
+        <button id="playBtn" class="play-btn" data-tip="Play">&#9654;</button>
+        <button id="nextBtn" class="ctl" data-tip="Next">&#9197;</button>
+        <button id="repeatBtn" class="ctl" data-tip="Enable repeat">&#8635;</button>
+      </div>      
       <div class="seek-row">
         <span id="curTime" class="time">0:00</span>
         <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1">
@@ -97,18 +97,32 @@
       </div>
     </div>
     <div class="player-right">
-      <a href="#/lyrics" class="ctl" id="lyricsBtn" title="Lyrics">&#9835;</a>
+      <!-- equalizer button -->
+      <button class="ctl" id="eqBtn" data-tip="Equalizer">&#127898;</button>
+      <a href="#/lyrics" class="ctl" id="lyricsBtn" data-tip="Lyrics">&#9835;</a>
+      <button class="ctl" id="muteBtn" data-tip="Mute">&#128264;</button>
       <!-- <span class="ctl">&#128264;</span> -->
        <!-- make it a button class -->
-      <button class="ctl" id="muteBtn" title="Mute">&#128264;</button>
+      <!-- <button class="ctl" id="muteBtn" title="Mute">&#128264;</button> -->
       <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8">
     </div>
   </footer>
+
+  <!-- adding the 4 presets -->
+  <div id="eqPanel" class="eq-panel">
+    <div class="eq-head">Equalizer</div>
+    <div class="eq-presets">
+      <button data-preset="flat">Flat</button><button data-preset="bass">Bass boost</button>
+      <button data-preset="vocal">Vocal</button><button data-preset="treble">Treble</button>
+    </div>
+    <div class="eq-bands" id="eqBands"></div>
+  </div>
 
   <audio id="audio"></audio>
 
   <script src="js/lrc.js"></script>
   <script src="js/player.js"></script>
+  <script src="js/eq.js"></script>
   <script src="js/views.js"></script>
   <script src="js/app.js"></script>
 </body>

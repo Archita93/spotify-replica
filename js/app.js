@@ -106,6 +106,7 @@ const App = {
     $('muteBtn').onclick = () => {
       const a = Player.audio;
       a.muted = !a.muted;
+      $('muteBtn').dataset.tip = a.muted ? 'Unmute' : 'Mute';
       $('muteBtn').innerHTML = a.muted ? '&#128263;' : '&#128264;';
     };
 
@@ -121,6 +122,65 @@ const App = {
     };
 
     $('seekBar').onmouseleave = e => e.target.style.setProperty('--h', '0%');
+
+    // Show more / Show less: expand the lyrics card in place and switch its title
+    $('lyricsMore').onclick = () => {
+      const open = $('lyricsCard').classList.toggle('expanded');
+      $('lyricsMore').textContent = open ? 'Show less' : 'Show more';
+      $('lyricsTitle').textContent = open ? 'Lyrics' : 'Lyrics preview';
+    };
+
+    // Enter full screen: lyrics page fills the whole monitor (Esc to exit)
+    $('lyricsFull').onclick = () => {
+      location.hash = '#/lyrics';
+      $('mainView').requestFullscreen();
+    };
+    // Cinema mode: lyrics fill the app window, side panels hidden; click again or press Esc to exit
+    $('lyricsCinema').onclick = () => {
+      location.hash = '#/lyrics';
+      document.body.classList.toggle('cinema');
+    };
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('cinema'); });
+      
+    // Equalizer: start the audio routing on the first click (browser rule), then wire the panel
+    // the user moves a slider, the app reads the number, gives it to the EQ engine, the sound changes, and the setting is saved for next time
+
+    // starts the EQ on the first click
+    document.addEventListener('click', () => EQ.init(Player.audio), { once: true });
+
+    // loads saved settings - five gains the user picked last time or all 0 if none
+    const saved = EQ.load();
+
+    // build the 5 sliders for each band, slider is from -12 to +12, sets to saved value, add band name and puts it in the panel
+    EQ.labels.forEach((l, i) => {
+      const band = document.createElement('label');
+      band.className = 'eq-band';
+      const s = document.createElement('input');
+      Object.assign(s, { type: 'range', min: -12, max: 12, step: 1, value: saved[i] });
+      band.append(s, l);
+      $('eqBands').append(band);
+    });
+
+    // helper to read all sliders 
+    const sliders = () => [...$('eqBands').querySelectorAll('input')];
+
+    // apply a setting, g is 5 gains, sends them to the filters
+    const setEQ = g => { EQ.apply(g); $('eqBtn').classList.toggle('on', g.some(v => v !== 0)); }; // button turns green when EQ is active
+    setEQ(saved);
+
+    // open and close the panel
+    $('eqBtn').onclick = () => $('eqPanel').classList.toggle('open');
+
+    // dragging a slider
+    $('eqBands').oninput = () => setEQ(sliders().map(s => +s.value));
+
+    // clicking a preset
+    $('eqPanel').querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+      const g = EQ.presets[b.dataset.preset];
+      sliders().forEach((s, i) => s.value = g[i]);
+      setEQ(g);
+    });
   },
 
   onPlayer(type) {
@@ -149,6 +209,9 @@ const App = {
     }
     if (type === 'lyrics') {
       $('lyricsCardBody').innerHTML = Views.lyricLines(Player.lyrics);
+
+      // clicking a line in the side card jumps the song there too
+      this.bindLyricClicks($('lyricsCardBody')); 
       if (this.route === 'lyrics') this.renderMain();
       this.lastLyricIdx = -1;
       this.updateLyrics();
@@ -175,6 +238,8 @@ const App = {
 
     if (type === 'state') {
       $('playBtn').innerHTML = Player.audio.paused ? '&#9654;' : '&#10074;&#10074;';
+      $('playBtn').dataset.tip = Player.audio.paused ? 'Play' : 'Pause';
+
 
       // Puts a label is-playing on the whole page while music plays, and removes it when paused
       document.body.classList.toggle('is-playing', !Player.audio.paused);
@@ -191,6 +256,8 @@ const App = {
         requestAnimationFrame(tick);
       }
 
+      
+
       // Finds the big green play button on the playlist page
       const ap = document.getElementById('albumPlay');
 
@@ -203,6 +270,13 @@ const App = {
       $('shuffleBtn').classList.toggle('on', Player.shuffle);
       $('repeatBtn').classList.toggle('on', Player.repeat !== 'off');
       $('repeatBtn').innerHTML = Player.repeat === 'one' ? '&#8635;1' : '&#8635;';
+      // in if (type === 'modes')
+      $('shuffleBtn').dataset.tip = Player.shuffle ? 'Disable shuffle' : 'Enable shuffle';
+      $('repeatBtn').dataset.tip = { off: 'Enable repeat', all: 'Enable repeat one', one: 'Disable repeat' }[Player.repeat];
+      // in if (type === 'state')
+      // in the muteBtn onclick, after a.muted = !a.muted
+
+
     }
   },
 

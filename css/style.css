@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap');
 :root {
   --bg: #000;
   --panel: #121212;
@@ -13,7 +14,9 @@ html, body { height: 100%; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+   */
+  font-family: "Figtree", -apple-system, "Helvetica Neue", Arial, sans-serif; /* free lookalike of Spotify's font */
   display: grid;
   grid-template-rows: 56px 1fr 80px;
   overflow: hidden;
@@ -117,7 +120,7 @@ a { color: inherit; text-decoration: none; }
 .np-title { font-size: 22px; font-weight: 700; }
 .np-artist { color: var(--muted); font-size: 14px; margin-top: 4px; }
 .lyrics-card { background: var(--accent); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-.lyrics-card-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+.lyrics-card-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; margin-bottom: 14px; }
 .small-link { font-size: 12px; color: #ffffffcc; }
 .lyrics-card-body { height: 220px; overflow: hidden; position: relative; }
 .lyrics-card-body .lyric-line { font-size: 20px; margin: 10px 0; }
@@ -204,3 +207,53 @@ body:not(.has-track) .player-center { opacity: .4; pointer-events: none; }
 .seek-row:hover #seekBar::-webkit-slider-thumb { opacity: 1; }
 .seek-tip { position: absolute; bottom: 12px; transform: translateX(-50%); background: #3e3e3e; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; box-shadow: 0 2px 6px #0008; pointer-events: none; display: none; }
 
+/* Lyrics card: short preview with a fade, expands in place with Show more / Show less */
+.lyrics-card { position: relative; }
+.lyrics-card-body { transition: height .3s; -webkit-mask-image: linear-gradient(#000 70%, transparent); }
+.lyrics-card.expanded .lyrics-card-body { height: 480px; -webkit-mask-image: none; }
+.lyrics-more { position: absolute; right: 16px; bottom: 16px; background: #fff; color: #000; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; opacity: 0; transition: opacity .2s, transform .1s; }
+.lyrics-more:hover { transform: scale(1.04); }
+.lyrics-card:hover .lyrics-more { opacity: 1; }
+
+/* Expand and cinema icons only show when the card is expanded, like Spotify */
+.lyrics-icons { display: none; gap: 14px; align-items: center; }
+.lyrics-card.expanded .lyrics-icons { display: flex; }
+.lc-icon { font-size: 16px; opacity: .8; }
+.lc-icon:hover { opacity: 1; }
+
+/* Full screen: the lyrics page fills the whole screen with bigger text */
+#mainView:fullscreen { overflow-y: auto; }
+#mainView:fullscreen .lyric-line { font-size: 64px; }
+
+/* Cinema mode: hide the top bar, library and Now Playing so the lyrics fill the window */
+body.cinema .topbar, body.cinema .sidebar, body.cinema .nowplaying { display: none; }
+body.cinema { grid-template-rows: 1fr 80px; }
+body.cinema .shell { grid-template-columns: 1fr; }
+
+/* Lyrics card: closer to Spotify's look */
+.lyrics-card { padding: 16px 20px 20px; }
+.lyrics-card-head { font-size: 14px; }
+.lyrics-card-body { height: 110px; }                       /* collapsed: ~2 lines */
+.lyrics-card.expanded .lyrics-card-body { height: 420px; } /* expanded */
+.lyrics-card-body .lyric-line { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 12px; color: #000000b3; }
+.lyrics-card-body .lyric-line.past { color: #ffffffb3; }
+.lyrics-card-body .lyric-line.current { color: #fff; }
+
+/* Spotify-style tooltips: a small dark label above any element with data-tip */
+[data-tip] { position: relative; }
+[data-tip]:hover::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  background: #282828; color: #fff; font-size: 13px; font-weight: 400; white-space: nowrap;
+  padding: 4px 8px; border-radius: 4px; box-shadow: 0 4px 12px #0008; pointer-events: none; z-index: 10;
+}
+
+/* Equalizer panel: pops up above the player bar */
+.eq-panel { position: fixed; right: 16px; bottom: 90px; width: 320px; background: #282828; border-radius: 8px; padding: 16px; box-shadow: 0 8px 24px #000a; display: none; z-index: 20; }
+.eq-panel.open { display: block; }
+.eq-head { font-weight: 700; margin-bottom: 12px; }
+.eq-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.eq-presets button { background: #3e3e3e; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+.eq-presets button:hover { background: #4d4d4d; }
+.eq-bands { display: flex; justify-content: space-between; }
+.eq-band { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.eq-band input { writing-mode: vertical-lr; direction: rtl; height: 120px; width: 4px; accent-color: var(--green); } /* vertical sliders */
