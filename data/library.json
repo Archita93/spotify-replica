@@ -2,137 +2,67 @@
   "user": "You",
   "playlists": [
     {
-      "id": "liked",
-      "title": "Liked Songs",
+      "id": "hip-hop-mix",
+      "title": "Hip Hop Mix",
       "type": "Playlist",
       "artist": "You",
-      "color": "#5038a0",
-      "cover": "media/covers/liked.svg",
-      "about": "Songs you've liked.",
+      "color": "#7a4a1e",
+      "cover": "media/covers/hip-hop-mix-nas.png",
+      "about": "Eminem, Nas, Souls of Mischief and Fugees.",
       "tracks": [
-        {
-          "title": "City Lights",
-          "artist": "Neon Avenue",
-          "audio": "media/audio/night-drive-1.wav",
-          "lrc": "media/lyrics/night-drive-1.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Salt & Sun",
-          "artist": "Harbor Kids",
-          "audio": "media/audio/ocean-tapes-2.wav",
-          "lrc": "media/lyrics/ocean-tapes-2.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Porch Light",
-          "artist": "The Quiet Hours",
-          "audio": "media/audio/green-room-1.wav",
-          "lrc": "media/lyrics/green-room-1.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Can I Kick It?",
-          "artist": "A Tribe Called Quest",
-          "audio": "media/audio/can-i-kick-it.mp3",
-          "lrc": "media/lyrics/can-i-kick-it.lrc",
-          "duration": 235
-        }
+        { "title": "Mockingbird", "artist": "Eminem", "audio": "media/audio/eminem-mockingbird.mp3", "lrc": "media/lyrics/eminem-mockingbird.lrc", "duration": 251 },
+        { "title": "N.Y. State of Mind", "artist": "Nas", "audio": "media/audio/ny-state-of-mind.mp3", "lrc": "media/lyrics/ny-state-of-mind.lrc", "duration": 294 },
+        { "title": "93 'Til Infinity", "artist": "Souls of Mischief", "audio": "media/audio/93-till-infinity.mp3", "lrc": "media/lyrics/93-till-infinity.lrc", "duration": 263 },
+        { "title": "Killing Me Softly With His Song", "artist": "Fugees", "audio": "media/audio/killing-me-softly.mp3", "lrc": "media/lyrics/killing-me-softly.lrc", "duration": 254 }
+      ]
+    },
+    {
+      "id": "this-is-abba",
+      "title": "This Is ABBA",
+      "type": "Playlist",
+      "artist": "You",
+      "color": "#1e4f8b",
+      "cover": "media/covers/this-is-abba.png",
+      "about": "The essential ABBA tracks.",
+      "tracks": [
+        { "title": "Gimme! Gimme! Gimme!", "artist": "ABBA", "audio": "media/audio/gimme-gimme.mp3", "lrc": "media/lyrics/gimme-gimme.lrc", "duration": 196 },
+        { "title": "I Have a Dream", "artist": "ABBA", "audio": "media/audio/i-have-a-dream.mp3", "lrc": "media/lyrics/i-have-a-dream.lrc", "duration": 280 },
+        { "title": "Dancing Queen", "artist": "ABBA", "audio": "media/audio/dancing-queen.mp3", "lrc": "media/lyrics/dancing-queen.lrc", "duration": 233 }
+      ]
+    },
+    {
+      "id": "this-is-beatles",
+      "title": "This Is The Beatles",
+      "type": "Playlist",
+      "artist": "You",
+      "color": "#8b6b1e",
+      "cover": "media/covers/this-is-beatles.png",
+      "about": "The essential Beatles tracks.",
+      "tracks": [
+        { "title": "Hey Jude", "artist": "The Beatles", "audio": "media/audio/hey-jude.mp3", "lrc": "media/lyrics/hey-jude.lrc", "duration": 426 },
+        { "title": "Come Together", "artist": "The Beatles", "audio": "media/audio/come-together-beatles.mp3", "lrc": "media/lyrics/come-together-beatles.lrc", "duration": 259 },
+        { "title": "Here Comes the Sun", "artist": "The Beatles", "audio": "media/audio/here-comes-the-sun.mp3", "lrc": "media/lyrics/here-comes-the-sun.lrc", "duration": 190 }
+      ]
+    },
+    {
+      "id": "study-mix",
+      "title": "Study Mix",
+      "type": "Playlist",
+      "artist": "You",
+      "color": "#2e7d4f",
+      "cover": "media/covers/green-room.svg",
+      "about": "Calm tracks to focus to.",
+      "tracks": [
+        { "title": "City Lights", "artist": "Neon Avenue", "audio": "media/audio/night-drive-1.wav", "lrc": "media/lyrics/night-drive-1.lrc", "duration": 24 },
+        { "title": "Midnight Run", "artist": "Neon Avenue", "audio": "media/audio/night-drive-2.wav", "lrc": "media/lyrics/night-drive-2.lrc", "duration": 24 },
+        { "title": "Afterglow", "artist": "Neon Avenue", "audio": "media/audio/night-drive-3.wav", "lrc": "media/lyrics/night-drive-3.lrc", "duration": 24 },
+        { "title": "Low Tide", "artist": "Harbor Kids", "audio": "media/audio/ocean-tapes-1.wav", "lrc": "media/lyrics/ocean-tapes-1.lrc", "duration": 24 },
+        { "title": "Salt & Sun", "artist": "Harbor Kids", "audio": "media/audio/ocean-tapes-2.wav", "lrc": "media/lyrics/ocean-tapes-2.lrc", "duration": 24 },
+        { "title": "Shoreline", "artist": "Harbor Kids", "audio": "media/audio/ocean-tapes-3.wav", "lrc": "media/lyrics/ocean-tapes-3.lrc", "duration": 24 },
+        { "title": "Porch Light", "artist": "The Quiet Hours", "audio": "media/audio/green-room-1.wav", "lrc": "media/lyrics/green-room-1.lrc", "duration": 24 },
+        { "title": "Slow Morning", "artist": "The Quiet Hours", "audio": "media/audio/green-room-2.wav", "lrc": "media/lyrics/green-room-2.lrc", "duration": 24 }
       ]
     }
   ],
-  "albums": [
-    {
-      "id": "night-drive",
-      "title": "Night Drive",
-      "artist": "Neon Avenue",
-      "year": 2024,
-      "color": "#8b1e2d",
-      "about": "Neon Avenue is a synth-pop duo making late-night driving music with warm analog synths.",
-      "tracks": [
-        {
-          "title": "City Lights",
-          "artist": "Neon Avenue",
-          "audio": "media/audio/night-drive-1.wav",
-          "lrc": "media/lyrics/night-drive-1.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Midnight Run",
-          "artist": "Neon Avenue",
-          "audio": "media/audio/night-drive-2.wav",
-          "lrc": "media/lyrics/night-drive-2.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Afterglow",
-          "artist": "Neon Avenue",
-          "audio": "media/audio/night-drive-3.wav",
-          "lrc": "media/lyrics/night-drive-3.lrc",
-          "duration": 24
-        }
-      ],
-      "cover": "media/covers/night-drive.svg",
-      "type": "Album"
-    },
-    {
-      "id": "ocean-tapes",
-      "title": "Ocean Tapes",
-      "artist": "Harbor Kids",
-      "year": 2023,
-      "color": "#1e5a8b",
-      "about": "Harbor Kids record lo-fi indie songs on cassette in a beach town garage.",
-      "tracks": [
-        {
-          "title": "Low Tide",
-          "artist": "Harbor Kids",
-          "audio": "media/audio/ocean-tapes-1.wav",
-          "lrc": "media/lyrics/ocean-tapes-1.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Salt & Sun",
-          "artist": "Harbor Kids",
-          "audio": "media/audio/ocean-tapes-2.wav",
-          "lrc": "media/lyrics/ocean-tapes-2.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Shoreline",
-          "artist": "Harbor Kids",
-          "audio": "media/audio/ocean-tapes-3.wav",
-          "lrc": "media/lyrics/ocean-tapes-3.lrc",
-          "duration": 24
-        }
-      ],
-      "cover": "media/covers/ocean-tapes.svg",
-      "type": "Album"
-    },
-    {
-      "id": "green-room",
-      "title": "Green Room",
-      "artist": "The Quiet Hours",
-      "year": 2022,
-      "color": "#2e7d4f",
-      "about": "The Quiet Hours write slow acoustic songs about small towns and long winters.",
-      "tracks": [
-        {
-          "title": "Porch Light",
-          "artist": "The Quiet Hours",
-          "audio": "media/audio/green-room-1.wav",
-          "lrc": "media/lyrics/green-room-1.lrc",
-          "duration": 24
-        },
-        {
-          "title": "Slow Morning",
-          "artist": "The Quiet Hours",
-          "audio": "media/audio/green-room-2.wav",
-          "lrc": "media/lyrics/green-room-2.lrc",
-          "duration": 24
-        }
-      ],
-      "cover": "media/covers/green-room.svg",
-      "type": "Album"
-    }
-  ]
+  "albums": []
 }
