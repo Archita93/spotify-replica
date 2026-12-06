@@ -54,9 +54,18 @@ const App = {
         if (Player.collection === c && Player.current) Player.toggle();
         else Player.playCollection(c, 0);
       };
+
+      // clicking the current song pauses or plays it
+      // clicking any other song plays that one
       main.querySelectorAll('tr.track').forEach(row => {
-        row.onclick = () => Player.playCollection(c, +row.dataset.index);
+        row.onclick = () => {
+          const track = c.tracks[+row.dataset.index];
+          // same song already loaded? just pause/play it, like Spotify
+          if (Player.collection === c && Player.current && Player.current.audio === track.audio) Player.toggle();
+          else Player.playCollection(c, +row.dataset.index);
+        };
       });
+
     } else if (this.route === 'lyrics') {
       main.innerHTML = Views.lyrics();
       this.lastLyricIdx = -1;
