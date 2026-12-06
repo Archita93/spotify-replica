@@ -1,7 +1,7 @@
-# Tunebox — v1 (AI-generated first version)
+# Tunebox - a Spotify-style music player (CMPT 365 Project 2)
 
 A Spotify-style music player built with plain HTML, CSS and JavaScript (no build step, no libraries).
-This is the **untouched first AI-generated version**, committed as the baseline. See `PROMPT.md` for the prompt that produced it.
+The first AI-generated version is kept untouched as the first git commit ("v1: initial AI-generated version"); `PROMPT.md` holds the prompt that produced it. Later commits contain my debugging fixes and the extension. Run `git log` to see the history. 
 
 ## Features in scope
 1. **App shell**: library sidebar (left), main view (middle), Now Playing panel (right), player bar (bottom).
@@ -14,11 +14,15 @@ This is the **untouched first AI-generated version**, committed as the baseline.
 ## Run it
 The app loads `data/library.json` and `.lrc` files with `fetch`, so it must be served over HTTP (opening `index.html` directly with `file://` will not work).
 
+Use a server that supports HTTP Range requests, otherwise seeking in long MP3s jumps back to 0:00 (see the report, debugging log). `python3 -m http.server` does not support them; RangeHTTPServer does:
+
 ```bash
 cd spotify-v1
-python3 -m http.server 8000
+python3 -m pip install rangehttpserver
+python3 -m RangeHTTPServer 8000
 ```
-Then open http://localhost:8000 in your browser.
+Then open http://localhost:8000 in Chrome. Click anywhere once so the browser allows audio processing (needed for the equalizer).
+
 
 ## Project layout
 ```
@@ -29,13 +33,13 @@ js/player.js        audio element, queue, shuffle/repeat, recents
 js/views.js         HTML for Home, Album and Lyrics views
 js/app.js           startup, hash routing, wiring UI to the player
 data/library.json   albums and playlists
-media/audio/        audio files (sample tones included)
+media/audio/        audio files (MP3 songs and the Study Mix test tones)
 media/covers/       cover images
 media/lyrics/       .lrc lyric files
 ```
 
 ## Adding your own music
-The included audio files are short generated test tones with placeholder lyrics, so the app works out of the box.
+The app ships with 10 real songs and 8 short test tones (Study Mix).
 
 1. Copy your files in:
    - MP3s → `media/audio/` (e.g. `media/audio/my-song.mp3`)
